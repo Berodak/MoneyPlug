@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+money_plug_coupon.html
+exemple_coupon.html
+*.log
+.venv/
