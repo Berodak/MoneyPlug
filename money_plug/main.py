@@ -23,20 +23,14 @@ def run(day: str, demo: bool, out: str, n_combos: int, max_legs: int,
         analyses = demo_analyses()
         source = "DEMO (donnees d'exemple)"
     else:
-        try:
-            from .sofascore import collect_analyses
-        except ImportError:
-            print("Le module requests est requis pour le mode live : "
-                  "pip install requests")
-            return 2
-        print(f"Recuperation des matchs du {day} sur Sofascore...")
+        from .openligadb import collect_analyses
+        print(f"Recuperation des matchs du {day} (OpenLigaDB : Bundesliga + 2.Bundesliga)...")
         analyses = collect_analyses(day, max_matches=max_matches)
-        source = "Sofascore (live)"
+        source = "OpenLigaDB (live, sans cle)"
         if not analyses:
-            print("Aucune donnee recuperee. Causes possibles : pas de match "
-                  "fiable aujourd'hui, Sofascore injoignable, ou limite de debit.")
-            print("Essaie --demo pour voir le fonctionnement hors-ligne.")
-            return 1
+            # On genere quand meme une page (utile pour la publication web) :
+            print("Aucun match exploitable dans ces championnats a cette date.")
+            print("Les championnats allemands ne jouent pas tous les jours.")
 
     combos = build_combos(analyses, n_combos=n_combos, max_legs=max_legs,
                           odds_min=odds_min, odds_max=odds_max)
